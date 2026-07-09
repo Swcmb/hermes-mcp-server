@@ -5,15 +5,18 @@ import { createMcpServer } from './server.js';
 import { StreamableHttpTransport } from './transport.js';
 import { EventBridge } from './event-bridge.js';
 import { logger } from './logger.js';
+import { readFileSync, existsSync } from 'node:fs';
+import { join, dirname } from 'node:path';
+import { fileURLToPath } from 'node:url';
+
+const __dirname = dirname(fileURLToPath(import.meta.url));
 
 // 加载环境变量（从 .env 文件或环境变量读取）
 function loadEnv() {
-  // 尝试加载 .env 文件
   try {
-    const fs = await import('node:fs');
-    const envPath = new URL('../.env', import.meta.url);
-    if (fs.existsSync(envPath)) {
-      const content = fs.readFileSync(envPath, 'utf-8');
+    const envPath = join(__dirname, '..', '.env');
+    if (existsSync(envPath)) {
+      const content = readFileSync(envPath, 'utf-8');
       for (const line of content.split('\n')) {
         const match = line.match(/^([A-Z_]+)=(.*)$/);
         if (match && !process.env[match[1]]) {
@@ -28,7 +31,7 @@ function loadEnv() {
 
 // 启动服务
 async function main() {
-  await loadEnv();
+  loadEnv();
 
   const port = parseInt(process.env.MCP_PORT || '9120', 10);
   const maxSessions = parseInt(process.env.MCP_MAX_SESSIONS || '5', 10);
