@@ -1,0 +1,25 @@
+[Unit]
+Description=Hermes MCP Server (Streamable HTTP)
+After=network.target
+
+[Service]
+Type=simple
+User=admin
+Group=admin
+WorkingDirectory=/home/admin/hermes-mcp-server
+EnvironmentFile=/home/admin/hermes-mcp-server/.env
+ExecStart=/usr/bin/node --max-old-space-size=256 /home/admin/hermes-mcp-server/src/index.js
+Nice=19
+IOSchedulingClass=idle
+
+# 自动重启
+Restart=on-failure
+RestartSec=10
+
+# 日志
+StandardOutput=journal
+StandardError=journal
+SyslogIdentifier=hermes-mcp-server
+
+[Install]
+WantedBy=multi-user.target

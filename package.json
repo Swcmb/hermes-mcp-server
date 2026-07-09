@@ -1,0 +1,17 @@
+{
+  "name": "hermes-mcp-server",
+  "version": "1.0.0",
+  "description": "MCP Server 桥接 AI 客户端与 Hermes 消息中间件，支持 Streamable HTTP 传输",
+  "type": "module",
+  "main": "src/index.js",
+  "scripts": {
+    "start": "node --max-old-space-size=256 src/index.js",
+    "test": "node test/test.js"
+  },
+  "keywords": ["mcp", "hermes", "model-context-protocol", "sse", "ai"],
+  "license": "MIT",
+  "dependencies": {
+    "@modelcontextprotocol/sdk": "^1.29.0",
+    "better-sqlite3": "^11.7.0"
+  }
+}
